@@ -1,0 +1,17 @@
+# Bot Muse no Render (plano gratuito)
+# Como usar: veja DEPLOY-GRATUITO.md — você cria a conta e conecta o repositório.
+services:
+  - type: web
+    name: bot-muse
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      # Tokens fixos seus (o disco gratuito apaga a cada reinício).
+      # No Render: troque os valores abaixo pelos seus OU apague o "value"
+      # e o Render gera um valor aleatório para você copiar do painel dele.
+      - key: OWNER_TOKEN
+        generateValue: true
+      - key: MOD_TOKEN
+        generateValue: true
